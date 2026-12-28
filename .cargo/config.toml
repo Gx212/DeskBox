@@ -1,0 +1,14 @@
+[build]
+target = "x86_64-pc-windows-msvc"
+
+[target.x86_64-pc-windows-msvc]
+# Linker path (`rust-lld.exe`) and Windows import library (`-L native=...`)
+# are discovered dynamically by `build.ps1` with zero machine-specific paths.
+rustflags = [
+    "-C", "linker-flavor=lld-link",
+    "-C", "link-arg=/NODEFAULTLIB",
+    "-C", "link-arg=/ENTRY:mainCRTStartup",
+    "-C", "link-arg=/SUBSYSTEM:WINDOWS",
+    "-C", "link-arg=/OPT:REF,ICF",
+    "-C", "link-arg=/MERGE:.rdata=.text",
+]
